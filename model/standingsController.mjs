@@ -1,8 +1,9 @@
-import {getAllStandingsFromDB} from "./standingsModel.mjs";
+import {getAllStandingsFromDB, getLeagueLink} from "./standingsModel.mjs";
 import { cache } from "./cache.mjs";
 
 export const getStandings = async (req, res, next) => {
     try {
+        req.leagueLink = getLeagueLink()
         const cached = cache.get('standings');
         if (cached) {
             req.standingsTable = cached;
