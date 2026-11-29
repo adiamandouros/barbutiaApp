@@ -3,7 +3,8 @@ import * as cheerio from 'cheerio';
 import { shouldUpdateFutureMatches, shouldUpdateCompletedMatches, shouldUpdateStandings, shouldUpdatePlayerStats } from '../../model/updateLimiter.mjs';
 import { getNextMatchFromDB, getCurrentNextMatchFromDB, updateNextMatchInDB, updateAllCompletedMatchesInDB, updateAllFutureMatchesInDB, saveFutureMatchCalendarEventId } from '../../model/matchModel.mjs'
 import calendarService from '../../model/calendarService.mjs'
-import { updateAllStandingsInDB } from '../../model/standingsModel.mjs';
+import { updateAllStandingsInDB, setLeagueLink } from '../../model/standingsModel.mjs';
+import { parseLeagueStandings } from './standingsParser.mjs';
 import { updateAllPlayerStatsInDB } from '../../model/playersModel.mjs';
 import barBot from '../../app.mjs';
 import { cache } from '../../model/cache.mjs';
@@ -218,47 +219,21 @@ export const scrapeStandings = async (req, res, next) => {
     }
     const standingsURL = "https://www.basketaki.com/teams/barboutia/standings"
     const standingsPageScraper= new PageScraper(standingsURL)
-    const standingsArray = []
 
     try{
         await standingsPageScraper.initialize()
-        const data = await standingsPageScraper.getData()
-        const $ = data!=null ? await cheerio.load(data) : null
+        const data = standingsPageScraper.getData()
+        const league = data != null ? parseLeagueStandings(cheerio.load(data)) : null
+        if (!league) {
+            console.error("No league table on the standings page, keeping the stored standings.")
+            if(next) next()
+            return null
+        }
 
-        //Basketaki td names are stupid.
-        const leagueTable = $("tbody").eq(1) //The second table is the league standings
-        const standings = $(leagueTable).find("tr").each((index, row) => {
-            const team = {};
-
-            const position = $(row).find('.team-standings__pos ').text().trim()
-            const teamName = $(row).find('.team-meta__name').text().trim()
-            const teamLogo = $(row).find('.team-meta__logo img').attr('src').trim()
-            const points = $(row).find('.team-standings__gb').eq(0).text().trim()
-            const gamesPlayed = $(row).find('.team-standings__gb').eq(1).text().trim()
-            const wins = $(row).find('.team-standings__win').text().trim()
-            const losses = $(row).find('.team-standings__lose').text().trim()
-            const pointsFor = $(row).find('.team-standings__home').text().trim()
-            const pointsAgainst = $(row).find('.team-standings__road').text().trim()
-            const pointsDiff = $(row).find('.team-standings__diff').text().trim()
-
-            team.position = position
-            team.teamName = teamName
-            team.teamLogo = teamLogo
-            team.gamesPlayed = gamesPlayed
-            team.wins = wins
-            team.losses = losses
-            team.pointsFor = pointsFor
-            team.pointsAgainst = pointsAgainst
-            team.pointsDiff = pointsDiff
-            team.points = points
-
-            standingsArray.push(team)
-            // console.log(team)
-        })
-
-        await updateAllStandingsInDB(standingsArray)
+        await updateAllStandingsInDB(league.teams)
+        if (league.link) setLeagueLink(league.link)
         cache.invalidate('standings');
-        req.standingsArray = standingsArray
+        req.standingsArray = league.teams
         if(next) next()
         return null
 

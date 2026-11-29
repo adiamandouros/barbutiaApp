@@ -51,7 +51,7 @@ router.get("/matches", getFutureMatches, getCompletedMatches, async(req, res, ne
 }, scrapeFutureMatches, scrapeCompletedMatches, scrapeStandings, scrapePlayerStats)
 
 router.get("/standings", getStandings, (req, res, next) => {
-    res.render("standings", {subtitle: pageSubtitle.getSubtitle(), standingsTable: req.standingsTable, scripts: scripts, standings:true})
+    res.render("standings", {subtitle: pageSubtitle.getSubtitle(), standingsTable: req.standingsTable, leagueLink: req.leagueLink, scripts: scripts, standings:true})
     next()
 }, scrapeFutureMatches, scrapeCompletedMatches, scrapeStandings, scrapePlayerStats)
 
