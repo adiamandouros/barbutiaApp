@@ -1,0 +1,130 @@
+/* Photos pinned to the wall: prints at a slight angle that straighten when you point at them */
+#photosMain {
+    padding-top: .75rem;
+}
+.print {
+    display: block;
+    width: 100%;
+    margin: 0 0 1.5rem;
+    padding: .4rem .4rem 0;
+    border: 0;
+    border-radius: 3px;
+    background: #f4f1f5;
+    box-shadow: 0 .9rem 1.2rem -.8rem #000;
+    transform: rotate(var(--tilt, 0deg));
+    transition: transform .25s ease;
+    cursor: zoom-in;
+}
+.print img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 1px;
+}
+.print-cap {
+    display: block;
+    padding: .45rem .25rem .55rem;
+    font-size: .8rem;
+    line-height: 1.2;
+    color: #3b2d42;
+    text-align: center;
+}
+.print:hover,
+.print:focus-visible {
+    transform: rotate(0deg) scale(1.03);
+}
+.print:focus-visible {
+    outline: 3px solid var(--tertiary);
+    outline-offset: 3px;
+}
+/* Each column tilts its prints in a different order, so neighbours never lean the same way */
+#photosMain > div > .print:nth-child(4n+1) { --tilt: -1.8deg; }
+#photosMain > div > .print:nth-child(4n+2) { --tilt: 1.4deg; }
+#photosMain > div > .print:nth-child(4n+3) { --tilt: -0.9deg; }
+#photosMain > div > .print:nth-child(4n+4) { --tilt: 2.1deg; }
+#photosMain > div:nth-child(even) > .print:nth-child(4n+1) { --tilt: 1.6deg; }
+#photosMain > div:nth-child(even) > .print:nth-child(4n+2) { --tilt: -2deg; }
+#photosMain > div:nth-child(even) > .print:nth-child(4n+3) { --tilt: 1.1deg; }
+#photosMain > div:nth-child(even) > .print:nth-child(4n+4) { --tilt: -1.3deg; }
+
+/* The viewer */
+.lightbox {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    max-width: none;
+    max-height: none;
+    overflow: visible;
+}
+.lightbox::backdrop {
+    background: rgba(9, 2, 13, .88);
+    backdrop-filter: blur(3px);
+}
+.lightbox-figure {
+    margin: 0;
+    display: grid;
+    gap: .6rem;
+    justify-items: center;
+}
+/* Sized from the photo's shape, so swapping in the full-size file doesn't move anything */
+.lightbox-img {
+    display: block;
+    width: min(92vw, 900px, calc(80vh * var(--ar, 1.333)));
+    aspect-ratio: var(--ar, 1.333);
+    height: auto;
+    object-fit: cover;
+    border-radius: .5rem;
+    box-shadow: 0 2rem 4rem -1.5rem #000;
+    touch-action: pan-y;
+}
+.lightbox-cap {
+    color: #fff;
+    font-family: M_PLUS, sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+}
+.lightbox-btn {
+    position: fixed;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(20, 5, 25, .85);
+    color: #fff;
+    font-size: 1.6rem;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+}
+.lightbox-btn:focus-visible {
+    outline: 2px solid var(--tertiary);
+    outline-offset: 2px;
+}
+.lightbox-close {
+    top: max(1rem, env(safe-area-inset-top));
+    right: 1rem;
+}
+.lightbox-prev,
+.lightbox-next {
+    top: calc(50% - 1.375rem);
+}
+.lightbox-prev {
+    left: .75rem;
+}
+.lightbox-next {
+    right: .75rem;
+}
+
+::view-transition-group(photo) {
+    animation-duration: .32s;
+    animation-timing-function: cubic-bezier(.2, .8, .2, 1);
+}
+/* While a photo opens or closes, the menu's pink line stays part of the page under the dimmed backdrop */
+.photo-transition .nav-glow {
+    view-transition-name: none;
+}
+@media (prefers-reduced-motion: reduce) {
+    .print {
+        transition: none;
+    }
+}

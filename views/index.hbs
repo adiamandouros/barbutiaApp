@@ -3,23 +3,38 @@
         <p>Η σελίδα των fans της καλύτερης (αντικειμενικά) ομάδας του Basketaki.</p>
     </div>
 
-    <div class="container-xxl main-element bg-dark main-card my-1 py-2">
-        <h2>ΕΠΟΜΕΝΟΣ ΑΓΩΝΑΣ</h2>
+    <div class="container-xxl main-element bg-dark main-card my-1 next-match">
+        <div class="next-head">
+            <h2>Επόμενος αγώνας</h2>
+            {{#if nextGame}}<span class="countdown" data-day="{{nextGame.day}}" data-time="{{nextGame.time}}" hidden></span>{{/if}}
+        </div>
         {{#if nextGame}}
-        <div class="row align-items-center" id="nextGameLine">
-            <span class="text-start text-md-end col-md text-nowrap">
-                <img src="{{nextGame.teams.team1Logo}}" alt="team1 logo" class="teamlogo" id="team1Logo">
+        <div class="faceoff">
+            <div class="side">
+                <img src="{{logo nextGame.teams.team1Logo 112}}" alt="" class="crest" id="team1Logo">
                 <span class="teamName" id="team1">{{nextGame.teams.team1}}</span>
-            </span>
-            <span class="col col-md-1">-</span>
-            <span class="text-end text-md-start col-md text-nowrap">
+                <small>γηπεδούχος</small>
+            </div>
+            <span class="vs" aria-hidden="true">–</span>
+            <div class="side">
+                <img src="{{logo nextGame.teams.team2Logo 112}}" alt="" class="crest" id="team2Logo">
                 <span class="teamName" id="team2">{{nextGame.teams.team2}}</span>
-                <img src="{{nextGame.teams.team2Logo}}" alt="team2 logo" class="teamlogo" id="team2Logo">
-            </span>
+                <small>φιλοξενούμενη</small>
+            </div>
         </div>
 
-        <p id="nextGameDate">{{nextGame.date}}</p>
-        <a id="nextGamePlace" href={{nextGame.placeLink}}>{{nextGame.place}}</a>
+        <p class="kickoff" id="nextGameDate">{{nextGame.dateLong}}, {{nextGame.time}}</p>
+        <p class="venue" id="nextGamePlace">{{nextGame.place}}<br>{{nextGame.league}}</p>
+        <div class="next-actions">
+            {{#if nextGame.placeLink}}
+            <a class="go" href="{{nextGame.placeLink}}" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Οδηγίες
+            </a>
+            {{/if}}
+            <a class="cal" href="{{nextGame.calendarLink}}" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>Στο ημερολόγιο
+            </a>
+        </div>
         {{/if}}
         {{#unless nextGame}}
             Δεν βρέθηκε αγώνας!
@@ -27,7 +42,7 @@
     </div>
 
     <div class="container-xxl main-element my-1 py-2">
-        <img src="/content/imgs/BBBS.png" alt="g91" class="img-fluid" loading="lazy">
+        <img src="{{{asset "imgs/BBBS.png"}}}" alt="g91" class="img-fluid" loading="lazy">
     </div>
     <div class="container-xxl main-element bg-dark main-card p-5">
         <p>Η ομάδα ιδρύθηκε το καλοκαίρι του 2022, και έκανε την πρώτη της επίσημη εμφάνιση τον Σεπτέμβριο του ίδιου χρόνου, στο τουρνουά <a href="https://backinthegame.gr">BIG</a>. Συμμετείχε στην κατηγορία League 1 της διοργάνωσης, και κατάφερε να κερδίσει το τρόπαιο στην παρθενική της χρονιά. Την επόμενη χρονιά ανέβηκε στην κατηγορία Elite της ίδιας
@@ -37,8 +52,8 @@
     </div>
     <div class="container-xxl main-element my-1 py-2">
         <div class="row">
-            <img src="/content/imgs/basketaki.jpg" alt="Basketaki" class="img-fluid col" loading="lazy">
-            <img src="/content/imgs/kiousis.png" alt="Kiousis" class="img-fluid col" loading="lazy">
+            <img src="{{{asset "imgs/basketaki.jpg"}}}" alt="Basketaki" class="img-fluid col" loading="lazy">
+            <img src="{{{asset "imgs/kiousis.png"}}}" alt="Kiousis" class="img-fluid col" loading="lazy">
         </div>
     </div>
 </div>

@@ -7,3 +7,84 @@
 .smallLogo{
     height:25px;
 }
+
+.standings-table th,
+.standings-table td {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+.standings-table .team {
+    text-align: left;
+}
+.standings-table .pts {
+    font-weight: 700;
+}
+.standings-table abbr {
+    text-decoration: none;
+    cursor: help;
+}
+
+/* Our row, lit */
+.standings-table .our-team > * {
+    --bs-table-bg-state: rgba(231, 155, 192, .18);
+    color: #fff;
+}
+.standings-table .our-team .team {
+    color: var(--secondary);
+    font-weight: 700;
+}
+.standings-table .our-team .pos {
+    color: var(--secondary);
+    box-shadow: inset 3px 0 0 var(--secondary), inset 0 0 0 9999px rgba(231, 155, 192, .18);
+}
+
+/* Phones: position and team stay put while the numbers scroll under them */
+@media (max-width: 767.98px) {
+    .table-fade .table-responsive {
+        padding-left: 0;
+        padding-right: 0;
+    }
+    .standings-table .pos,
+    .standings-table .team {
+        position: sticky;
+        z-index: 1;
+    }
+    .standings-table .pos {
+        left: 0;
+        width: 2.25rem;
+        min-width: 2.25rem;
+    }
+    .standings-table .team {
+        left: 2.25rem;
+    }
+}
+
+/* A fade on the right edge while there is more table to scroll to */
+.table-fade {
+    position: relative;
+}
+.table-fade::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 2rem;
+    background: linear-gradient(90deg, transparent, var(--ink));
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .2s;
+}
+.table-fade.scrollable:not(.at-end)::after {
+    opacity: 1;
+}
+.table-hint {
+    display: none;
+    font-size: .8rem;
+    color: var(--muted);
+    text-align: right;
+    padding: .1rem .75rem .5rem;
+}
+.table-fade.scrollable ~ .table-hint {
+    display: block;
+}

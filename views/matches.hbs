@@ -1,19 +1,20 @@
 <div class="container-fluid main">
-    <div class="container-xxl main-element bg-light main-card my-1 py-2 rounded">
-        <a href="https://www.basketaki.com/teams/barboutia/schedule">Μελλοντικοί αγώνες</a>
+    <div class="container-xxl main-element bg-dark main-card my-1 py-2 section-bar">
+        <h2>Μελλοντικοί αγώνες</h2>
+        <a href="https://www.basketaki.com/teams/barboutia/schedule">στο Basketaki</a>
     </div>
     {{#if nextMatches}}
         {{#each nextMatches}}
             <div class="container-xxl main-match bg-dark main-card my-1 py-2">
                 <span class="row justify-content-center align-items-center">
                     <span class="col-md text-nowrap text-start text-md-end">
-                        <img src="{{this.teams.team1Logo}}" alt="team1 logo" class="teamlogo">
+                        <img src="{{logo this.teams.team1Logo 100}}" alt="team1 logo" class="teamlogo">
                         <span class="teamName fw-bold"> {{this.teams.team1}}</span>
                     </span>
                     <span class="col-md col-lg-2 text-nowrap"></span>
                     <span class="col-md text-nowrap text-end text-md-start">
                         <span class="teamName fw-bold">{{this.teams.team2}} </span>
-                        <img src="{{this.teams.team2Logo}}" alt="team2 logo" class="teamlogo" id="team2Logo">
+                        <img src="{{logo this.teams.team2Logo 100}}" alt="team2 logo" class="teamlogo" id="team2Logo">
                     </span>
                 </span>
                 <p class="justify-content-around row matchDescription align-items-center p-0 m-0 fw-light">
@@ -27,8 +28,9 @@
     {{#unless nextMatches}}
         Δεν βρέθηκε αγώνας!
     {{/unless}}
-    <div class="container-xxl main-element bg-light main-card my-1 py-2">
-        <a href="https://www.basketaki.com/teams/barboutia/results">Ιστορικό</a>
+    <div class="container-xxl main-element bg-dark main-card my-1 py-2 section-bar">
+        <h2>Ιστορικό</h2>
+        <a href="https://www.basketaki.com/teams/barboutia/results">στο Basketaki</a>
     </div>
     {{#if previousMatches}}
         {{#each previousMatches}}

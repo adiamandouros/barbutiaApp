@@ -1,32 +1,61 @@
 <!DOCTYPE html>
 <html lang="el">
-    <head>
-    <link rel="preload" href="/content/fonts/MPLUSRounded1c-Medium-subset.woff2" as="font" type="font/woff2" crossorigin>
-    <link href="{{{asset "css/main.css"}}}" rel="stylesheet">
-    <script src="https://kit.fontawesome.com/eda4fe9610.js" crossorigin="anonymous" async></script>
-    <title>Bar-Butia BS</title>
+<head>
     <meta charset="utf-8">
+    {{!-- Page transitions. Inline and first: phones recalculate styles before main.css has arrived,
+         and a page that hasn't opted in by then has its transition cancelled --}}
+    <style>@view-transition { navigation: auto; } @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }</style>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="icon" type="image/png" href="/content/favicon-96x96.png?v=20260330" sizes="96x96" />
-    <link rel="icon" type="image/svg+xml" href="/content/favicon.svg?v=20260330" />
-    <link rel="shortcut icon" href="/content/favicon.ico?v=20260330" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/content/apple-touch-icon.png?v=20260330" />
-    <meta name="apple-mobile-web-app-title" content="Bar-Butia BS" />
-    <link rel="manifest" href="/content/site.webmanifest?v=20260330" />
-    <meta name="theme-color" content="#000000">
-    <link href="{{{asset "css/main.min.css"}}}" rel="stylesheet">
-    {{#if roster}}<link href="{{{asset "css/roster.css"}}}" rel="stylesheet">{{/if}}
-    {{#if standings}}<link href="{{{asset "css/standings.css"}}}" rel="stylesheet">{{/if}}
-  </head>
+    <title>Bar-Butia BS</title>
+    <script>
+        // The sign powers on once per visit. Later pages in the same tab show it already lit.
+        try { if (!sessionStorage.getItem('signLit')) { document.documentElement.classList.add('power-on'); sessionStorage.setItem('signLit', '1') } } catch (e) {}
 
-    </head>
-    <body>
-        {{>header}}
-            {{{body}}}
-        {{>footer}}
-        {{#each scripts}}
-        <script src="{{{script}}}"></script>
-        {{/each}}
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
-    </body>
+        // While a page transition plays (about 350ms), the browser lays it over the page, and clicks land on
+        // the transition instead of the links and buttons underneath. A click then ends the transition at once
+        // and goes to what was clicked. This has to be here: a script at the end of the page can be too late.
+        addEventListener('pagereveal', event => {
+            const transition = event.viewTransition
+            if (!transition) return
+            const passOn = click => {
+                if (click.target !== document.documentElement || click.button !== 0) return
+                transition.skipTransition()
+                // A ctrl/cmd/shift click only ends the transition, so it isn't replayed as a plain click
+                if (click.ctrlKey || click.metaKey || click.shiftKey || click.altKey) return
+                const aimed = document.elementFromPoint(click.clientX, click.clientY)
+                if (!aimed || aimed === document.documentElement) return
+                // Stopped here, or Bootstrap would take it for a click outside and close what was just opened
+                click.stopPropagation()
+                aimed.click()
+            }
+            document.addEventListener('click', passOn, true)
+            transition.finished.finally(() => document.removeEventListener('click', passOn, true))
+        })
+    </script>
+    {{!-- Not through asset: it must match the url() in main.css exactly, or the font downloads twice --}}
+    <link rel="preload" href="/content/fonts/MPLUSRounded1c-Bold-subset.woff2" as="font" type="font/woff2" crossorigin>
+    <link href="{{{asset "css/main.min.css"}}}" rel="stylesheet">
+    <link href="{{{asset "css/main.css"}}}" rel="stylesheet">
+    {{#if roster}}<link href="{{{asset "css/roster.css"}}}" rel="stylesheet">{{/if}}
+    {{#if foundPlayers}}<link href="{{{asset "css/roster.css"}}}" rel="stylesheet">{{/if}}
+    {{#if standings}}<link href="{{{asset "css/standings.css"}}}" rel="stylesheet">{{/if}}
+    {{#if photos}}<link href="{{{asset "css/photos.css"}}}" rel="stylesheet">{{/if}}
+    <link rel="icon" type="image/png" href="{{{asset "favicon-96x96.png"}}}" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="{{{asset "favicon.svg"}}}" />
+    <link rel="shortcut icon" href="{{{asset "favicon.ico"}}}" />
+    <link rel="apple-touch-icon" sizes="180x180" href="{{{asset "apple-touch-icon.png"}}}" />
+    <meta name="apple-mobile-web-app-title" content="Bar-Butia BS" />
+    {{!-- The icons named inside the manifest aren't versioned: rename them if they change --}}
+    <link rel="manifest" href="{{{asset "site.webmanifest"}}}" />
+    <meta name="theme-color" content="#000000">
+</head>
+<body>
+    {{>header}}
+        {{{body}}}
+    {{>footer}}
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    {{#each scripts}}
+    <script src="{{{script}}}"></script>
+    {{/each}}
+</body>
 </html>

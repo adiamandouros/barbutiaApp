@@ -1,56 +1,26 @@
 import express from 'express'
-import path from 'path'
 import compression from 'compression'
 import { engine } from 'express-handlebars'
 import { router } from './routes.mjs'
 import { BarBotE } from './tools/BarBotE.mjs'
 import { getNextMatch } from './model/matchController.mjs'
 import { createProcessGuard } from './tools/processGuard.mjs'
-import { assetUrl } from './tools/assetUrl.mjs'
+import { helpers } from './tools/viewHelpers.mjs'
 
 const app = express()
 
 app.use(compression())
 
-app.engine('hbs', engine({extname: ".hbs", helpers: {asset: assetUrl}}))
+app.engine('hbs', engine({extname: ".hbs", helpers}))
 app.set('view engine', 'hbs')
 
-// Player images: 30 days, not immutable (photos may change between seasons)
-app.use('/imgs/players', express.static(path.join('content', 'imgs', 'players'), {
-    maxAge: '30d',
-    etag: true,
-    lastModified: true
-}))
-
-// Logo, backgrounds, and all other static images: 30 days, immutable
-app.use('/imgs', express.static(path.join('content', 'imgs'), {
-    maxAge: '30d',
-    immutable: true,
-    etag: true,
-    lastModified: true
-}))
-
-// Font: 30 days, immutable (filename encodes variant; update filename if font changes)
-app.use('/fonts', express.static(path.join('content', 'fonts'), {
-    maxAge: '30d',
-    immutable: true,
-    etag: true,
-    lastModified: true
-}))
-
-// Sound effects: 30 days (not immutable - file contents could be swapped)
-app.use('/sounds', express.static(path.join('content', 'sounds'), {
-    maxAge: '30d',
-    etag: true,
-    lastModified: true,
-    immutable: true
-}))
-
-// Everything else in content (CSS, JS, favicons, etc.)
-app.use(express.static("content"))
-
-// The same files under /content. On the host LiteSpeed answers these before Express.
+// Every page names its files under /content, and on the host LiteSpeed answers those before Express,
+// with a 7-day cache. tools/assetUrl.mjs versions the URLs so a changed file still reaches visitors.
+// Locally, Express serves them with no cache.
 app.use('/content', express.static("content"))
+
+// Old addresses without /content, and /favicon.ico, which some browsers ask for on their own
+app.use(express.static("content"))
 
 //middleware gia na diavazei to request body
 app.use(express.urlencoded({extended: false}))

@@ -17,7 +17,26 @@ document.addEventListener('keydown', (event) => {
 
 // dimos on mobile and audio in all vesions
 let soundPlaying = false;
-const eye = new Audio('/content/sounds/matoklada.mp3');
+// The sound loads on every page so it plays the moment someone types it. After the first visit it comes
+// from the browser's Cache Storage, without a network request: LiteSpeed sends no cache headers for mp3.
+// Bump the cache name if the sound file is ever replaced.
+const eye = new Audio();
+eye.preload = 'auto';
+(async () => {
+    const url = '/content/sounds/matoklada.mp3';
+    try {
+        const cache = await caches.open('barbutia-eggs-v1');
+        let response = await cache.match(url);
+        if (!response) {
+            await cache.add(url);
+            response = await cache.match(url);
+        }
+        eye.src = URL.createObjectURL(await response.blob());
+    } catch (e) {
+        // No Cache Storage (a private window, plain http): load it the usual way
+        eye.src = url;
+    }
+})();
 document.addEventListener('keyup', (event)=>{
     const inputs = document.querySelectorAll('input');
     inputs.forEach(element => {
