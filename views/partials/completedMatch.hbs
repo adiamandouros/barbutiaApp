@@ -1,15 +1,15 @@
 <div class="container-xxl main-match bg-dark main-card my-1 py-2 rounded">
     <span class="row justify-content-center align-items-center">
         <span class="col-md text-nowrap text-start text-md-end">
-            <img src="{{this.teams.team1Logo}}" alt="team1 logo" class="teamlogo" loading="lazy">
+            <img src="{{logo this.teams.team1Logo 100}}" alt="team1 logo" class="teamlogo" loading="lazy">
             <span class="teamName fw-bold"> {{this.teams.team1}}</span>
         </span>
-        <span class="col-md col-lg-2 text-nowrap{{#if this.isWin}} text-success{{/if}}{{#unless this.isWin}} text-danger{{/unless}}">
+        <span class="col-md col-lg-2 text-nowrap score {{#if this.isWin}}score-win{{else}}score-loss{{/if}}">
             {{this.score}}
         </span>
         <span class="col-md text-nowrap text-end text-md-start">
             <span class="teamName fw-bold">{{this.teams.team2}} </span>
-            <img src="{{this.teams.team2Logo}}" alt="team2 logo" class="teamlogo" loading="lazy" id="team2Logo">
+            <img src="{{logo this.teams.team2Logo 100}}" alt="team2 logo" class="teamlogo" loading="lazy" id="team2Logo">
         </span>
     </span>
     <p class="justify-content-around row matchDescription align-items-center p-0 m-0 fw-light">

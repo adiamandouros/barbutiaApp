@@ -8,7 +8,9 @@ import { getRoster, searchPlayers } from './model/playersController.mjs'
 
 const router = express.Router()
 const pageSubtitle= new PageSubtitle()
-const scripts = [{script: assetUrl('js/yolk.js')}]
+const scripts = [{script: assetUrl('js/yolk.js')}, {script: assetUrl('js/site.js')}]
+// The photos page adds its viewer. A new list, so the shared one isn't changed for every other page.
+const photoScripts = [...scripts, {script: assetUrl('js/photos.js')}]
 
 router.use((req, res, next) => {
     if (req.query.search) {
@@ -61,8 +63,7 @@ router.get("/synthimata", (req, res, next) => {
 }, scrapeFutureMatches, scrapeCompletedMatches, scrapeStandings, scrapePlayerStats)
 
 router.get("/photos", (req, res, next) => {
-    // scripts.push({ script: 'js/photos.js' })
-    res.render("photos", {subtitle: pageSubtitle.getSubtitle(), scripts: scripts, content:true})
+    res.render("photos", {subtitle: pageSubtitle.getSubtitle(), scripts: photoScripts, content:true, photos:true})
     next()
 }, scrapeFutureMatches, scrapeCompletedMatches, scrapeStandings, scrapePlayerStats)
 

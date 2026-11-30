@@ -1,16 +1,175 @@
-img {
+/* Player cards: dark like the rest of the site */
+.playerlist .player-card {
+    --bs-card-bg: var(--ink);
+    --bs-accordion-bg: var(--ink);
+    --bs-accordion-color: #fff;
+    --bs-accordion-border-width: 0;
+    background: var(--ink);
+    color: #fff;
+    border-radius: .85rem !important;
+    overflow: hidden;
+    box-shadow: 0 0 1.5rem -0.8rem var(--secondary), inset 0 1px 0 rgba(231, 155, 192, .2);
+}
+.player-head {
+    --bs-accordion-btn-bg: transparent;
+    --bs-accordion-active-bg: rgba(102, 46, 147, .35);
+    --bs-accordion-btn-color: #fff;
+    --bs-accordion-active-color: #fff;
+    --bs-accordion-btn-focus-box-shadow: none;
+    --bs-accordion-btn-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23e79bc0' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M2 5L8 11L14 5'/%3e%3c/svg%3e");
+    --bs-accordion-btn-active-icon: var(--bs-accordion-btn-icon);
+    gap: 1rem;
+    padding: .6rem 1rem .6rem .6rem;
+    border-radius: 0 !important;
+}
+/* A ring for keyboard users only, not after a tap or click */
+.player-head:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--tertiary);
+}
+
+/* The photo: a fixed square frame, so every face lines up */
+.player-photo {
+    position: relative;
+    flex: none;
+    width: clamp(4.5rem, 22%, 6.5rem);
+    aspect-ratio: 1;
+    border-radius: .6rem;
+    overflow: hidden;
+    background: linear-gradient(160deg, #2f1440, #160620);
+}
+.player-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
     transition: transform 3.8s cubic-bezier(0.19,1,.22,1);
 }
-.card:hover img{
+.player-card:hover .player-img {
     transform: scale(1.1);
-    /* color:orange; */
 }
-.hide{
+.hide {
     transition: transform 3.8s cubic-bezier(0.19,1,.22,1), opacity 1s ease-in;
 }
-.card:hover .hide{
+.player-card:hover .hide {
     opacity: 0;
 }
-.accordion-button{
-    border-radius: var(--bs-accordion-border-radius) !important;
+
+/* Name, nickname, and the jersey number large behind them */
+.player-name {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    gap: .15rem;
+    text-align: left;
+}
+.player-number {
+    position: absolute;
+    right: .25rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: M_PLUS, sans-serif;
+    font-weight: 700;
+    font-size: 4.5rem;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(231, 155, 192, .3);
+    pointer-events: none;
+}
+/* A dark halo keeps long names readable where they cross the number */
+.player-surname,
+.player-nickname {
+    text-shadow: 0 0 .35em var(--ink), 0 0 .7em var(--ink);
+}
+.player-surname {
+    position: relative;
+    font-family: M_PLUS, sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    line-height: 1.2;
+    color: #fff;
+}
+.player-nickname {
+    position: relative;
+    font-size: .9rem;
+    color: var(--secondary);
+}
+
+/* Opened: averages first, then shooting, then the season totals */
+.player-stats {
+    padding: .25rem 1rem 1rem;
+    display: grid;
+    gap: .85rem;
+    text-align: left;
+}
+.stats-caption {
+    margin: .5rem 0 -.4rem;
+    font-size: .8rem;
+    color: var(--muted);
+}
+.averages {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: .5rem;
+    margin: 0;
+}
+.averages > div {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: .15rem;
+}
+.averages dd {
+    margin: 0;
+    font-family: M_PLUS, sans-serif;
+    font-weight: 700;
+    font-size: 1.9rem;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: #fff;
+}
+.averages dt {
+    font-weight: 400;
+    font-size: .8rem;
+    color: var(--muted);
+}
+.averages.small dd {
+    font-size: 1.15rem;
+}
+.shooting {
+    display: grid;
+    gap: .45rem;
+    font-size: .85rem;
+}
+.shooting > div {
+    display: grid;
+    grid-template-columns: 2rem 1fr 3.5rem;
+    align-items: center;
+    gap: .6rem;
+}
+.shooting .shot {
+    color: var(--muted);
+    font-weight: 600;
+}
+.shooting .bar {
+    height: 6px;
+    border-radius: 99px;
+    background: #2c1438;
+    overflow: hidden;
+}
+.shooting .bar > span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+}
+.shooting .value {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+.totals {
+    margin: 0;
+    font-size: .85rem;
+    line-height: 1.5;
+    color: var(--muted);
 }

@@ -4,6 +4,7 @@ import { setTimeout as sleep } from 'node:timers/promises'
 import express from 'express'
 import { engine } from 'express-handlebars'
 import { assetUrl } from '../tools/assetUrl.mjs'
+import { helpers } from '../tools/viewHelpers.mjs'
 
 const moduleUrl = path => new URL(path, import.meta.url).href
 
@@ -39,7 +40,7 @@ const { router } = await import('../routes.mjs')
 let server, base, errors
 before(async () => {
     const app = express()
-    app.engine('hbs', engine({ extname: '.hbs', helpers: { asset: assetUrl } }))
+    app.engine('hbs', engine({ extname: '.hbs', helpers }))
     app.set('view engine', 'hbs')
     app.use('/content', express.static('content'))
     app.use('/', router)

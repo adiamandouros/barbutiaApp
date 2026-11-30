@@ -1,6 +1,8 @@
 import {getAllStandingsFromDB, getLeagueLink} from "./standingsModel.mjs";
 import { cache } from "./cache.mjs";
 
+const OUR_TEAM = "Μπαρμπούτια"
+
 export const getStandings = async (req, res, next) => {
     try {
         req.leagueLink = getLeagueLink()
@@ -12,7 +14,8 @@ export const getStandings = async (req, res, next) => {
         }
 
         const standings = await getAllStandingsFromDB()
-        req.standingsTable = standings.map(s => s.toJSON())
+        // isUs lights up our row in the table
+        req.standingsTable = standings.map(s => s.toJSON()).map(s => ({ ...s, isUs: s.teamName === OUR_TEAM }))
         cache.set('standings', req.standingsTable);
         next()
     }catch(err) {

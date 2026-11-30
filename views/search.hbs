@@ -5,8 +5,8 @@
     </div>
 
     {{#if foundPlayers}}
-    <div class="container-xxl main-element bg-light main-card my-1 py-2 text-start text-primary">
-        Παίκτες:
+    <div class="container-xxl main-element bg-dark main-card my-1 py-2 section-bar">
+        <h2>Παίκτες</h2>
     </div>
     <div class="row justify-content-center playerlist accordion">
         {{#each foundPlayers}}
@@ -16,8 +16,8 @@
     {{/if}}
 
     {{#if foundMatches}}
-    <div class="container-xxl main-element bg-light main-card my-1 py-2 text-start text-primary">
-        Αγώνες:
+    <div class="container-xxl main-element bg-dark main-card my-1 py-2 section-bar">
+        <h2>Αγώνες</h2>
     </div>
         {{#each foundMatches}}
             {{>completedMatch match=this}}

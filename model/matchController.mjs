@@ -1,6 +1,25 @@
 import { getAllFutureMatchesFromDB, getAllCompletedMatchesFromDB, getNextMatchFromDB, searchCompletedMatchesInDB } from "./matchModel.mjs";
 import { cache } from "./cache.mjs";
 
+const pad = n => String(n).padStart(2, '0')
+// "2026-12-04": the match day the home page counts down to
+const localDay = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+const localStamp = d => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`
+
+// A pre-filled Google Calendar event, matching the ones calendarService puts in the team calendar
+function calendarLink(game, start) {
+    const end = new Date(start.getTime() + 2 * 60 * 60 * 1000)
+    const params = new URLSearchParams({
+        action: 'TEMPLATE',
+        text: `${game.teams.team1} vs ${game.teams.team2}`,
+        dates: `${localStamp(start)}/${localStamp(end)}`,
+        ctz: 'Europe/Athens',
+        location: game.place || '',
+        details: `${game.league}\n${game.isHome ? 'Εντός έδρας' : 'Εκτός έδρας'}`
+    })
+    return `https://calendar.google.com/calendar/render?${params}`
+}
+
 export const getNextMatch = async (req, res, next) => {
     try {
         const cached = cache.get('nextMatch');
@@ -46,7 +65,12 @@ export const getNextMatch = async (req, res, next) => {
             minute: '2-digit',
             hour12: false
         }).format(date)
-        
+        // For the home page card. Everything stays in the server's clock, like the date above.
+        nextGame.dateLong = new Intl.DateTimeFormat('el-GR', { weekday: 'long', day: 'numeric', month: 'long' }).format(date)
+        nextGame.time = new Intl.DateTimeFormat('el-GR', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(date)
+        nextGame.day = localDay(date)
+        nextGame.calendarLink = calendarLink(nextGame, date)
+
         if (next){
             req.nextGame = nextGame
             req.nextGame.push(1) //So handlebars will know the array is not []

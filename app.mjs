@@ -6,13 +6,13 @@ import { router } from './routes.mjs'
 import { BarBotE } from './tools/BarBotE.mjs'
 import { getNextMatch } from './model/matchController.mjs'
 import { createProcessGuard } from './tools/processGuard.mjs'
-import { assetUrl } from './tools/assetUrl.mjs'
+import { helpers } from './tools/viewHelpers.mjs'
 
 const app = express()
 
 app.use(compression())
 
-app.engine('hbs', engine({extname: ".hbs", helpers: {asset: assetUrl}}))
+app.engine('hbs', engine({extname: ".hbs", helpers}))
 app.set('view engine', 'hbs')
 
 // Player images: 30 days, not immutable (photos may change between seasons)
