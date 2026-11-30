@@ -28,8 +28,9 @@ function show(index) {
     big.src = shown
     big.alt = thumb.alt
     caption.textContent = thumb.alt
-    const full = shown.replace('/Resized/', '/Original/')
-    if (full !== shown) {
+    // Its own URL from the page: the full-size file has its own version, apart from the thumbnail's
+    const full = thumb.dataset.full
+    if (full) {
         const loader = new Image()
         loader.onload = () => { if (big.alt === thumb.alt && big.src === shown) big.src = full }
         loader.src = full
@@ -88,7 +89,7 @@ document.addEventListener('keyup', () => {
         if (input.value === 'dreamteam' && !viewer.open) {
             current = -1
             big.onload = () => { big.style.setProperty('--ar', big.naturalWidth / big.naturalHeight); big.onload = null }
-            big.src = '/content/imgs/gallery/Original/mersini and me.jpg'
+            big.src = viewer.dataset.dreamteam
             big.alt = 'Well hello there!'
             caption.textContent = 'Well hello there!'
             viewer.showModal()

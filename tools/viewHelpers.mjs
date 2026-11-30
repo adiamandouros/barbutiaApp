@@ -41,4 +41,8 @@ export function plural(count, one, many) {
     return `${count} ${Number(count) === 1 ? one : many}`
 }
 
-export const helpers = { asset: assetUrl, logo, num, pct, barWidth, signed, plural }
+// {{asset "imgs/players/resized/" jersey ".jpg"}}: the parts are joined into one path.
+// Handlebars passes its options object last, so that is dropped.
+export const asset = (...parts) => assetUrl(parts.slice(0, -1).join(''))
+
+export const helpers = { asset, logo, num, pct, barWidth, signed, plural }

@@ -1,5 +1,8 @@
 import { getAllFutureMatchesFromDB, getAllCompletedMatchesFromDB, getNextMatchFromDB, searchCompletedMatchesInDB } from "./matchModel.mjs";
 import { cache } from "./cache.mjs";
+import { assetUrl } from "../tools/assetUrl.mjs";
+
+const ourLogo = assetUrl("imgs/logo-transparent.png")
 
 const pad = n => String(n).padStart(2, '0')
 // "2026-12-04": the match day the home page counts down to
@@ -32,7 +35,6 @@ export const getNextMatch = async (req, res, next) => {
         const nextMatch = await getNextMatchFromDB()
         const court = await nextMatch.getCourt()
         const ourTeam = "Μπαρμπούτια"
-        const ourLogo = "/content/imgs/logo-transparent.png"
         const nextGame = []
         // req.nextGame = []
         if(nextMatch.isHome){
@@ -103,7 +105,6 @@ export const getFutureMatches = async (req, res, next) => {
             return;
         }
         
-        const ourLogo = "/content/imgs/logo-transparent.png";
         req.futureMatches = await Promise.all(futureMatches.map(async match => {
             const court = await match.getCourt()
             const matchObj = match.toJSON()
@@ -190,7 +191,6 @@ export const searchMatches = async (req, res) => {
 }
 
 function massageCompletedMatchData(match) {
-    const ourLogo = "/content/imgs/logo-transparent.png"
     const date = new Date(match.date)
     match.date = new Intl.DateTimeFormat('el-GR', { 
         day: '2-digit',

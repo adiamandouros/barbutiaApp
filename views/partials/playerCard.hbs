@@ -3,8 +3,8 @@
         <button class="accordion-button collapsed player-head" type="button" id="playerHead{{this.jersey}}" data-bs-toggle="collapse" data-bs-target="#collapse{{this.jersey}}" aria-expanded="false" aria-controls="collapse{{this.jersey}}">
             {{!-- The second photo sits on top and fades out on hover, showing the first --}}
             <span class="player-photo">
-                <img class="player-img" src="/content/imgs/players/resizedTrue/{{this.jersey}}.png" alt="" loading="lazy" onerror="this.src='/content/imgs/placeholder.png'">
-                <img class="player-img hide" src="/content/imgs/players/resized/{{this.jersey}}.jpg" alt="" loading="lazy" onerror="this.src='/content/imgs/placeholder.png'">
+                <img class="player-img" src="{{asset "imgs/players/resizedTrue/" this.jersey ".png"}}" alt="" loading="lazy" onerror="this.src='{{asset "imgs/placeholder.png"}}'">
+                <img class="player-img hide" src="{{asset "imgs/players/resized/" this.jersey ".jpg"}}" alt="" loading="lazy" onerror="this.src='{{asset "imgs/placeholder.png"}}'">
             </span>
             <span class="player-name">
                 <span class="player-number" aria-hidden="true">{{this.jersey}}</span>

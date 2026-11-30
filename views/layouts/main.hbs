@@ -32,6 +32,7 @@
             transition.finished.finally(() => document.removeEventListener('click', passOn, true))
         })
     </script>
+    {{!-- Not through asset: it must match the url() in main.css exactly, or the font downloads twice --}}
     <link rel="preload" href="/content/fonts/MPLUSRounded1c-Bold-subset.woff2" as="font" type="font/woff2" crossorigin>
     <link href="{{{asset "css/main.min.css"}}}" rel="stylesheet">
     <link href="{{{asset "css/main.css"}}}" rel="stylesheet">
@@ -39,12 +40,13 @@
     {{#if foundPlayers}}<link href="{{{asset "css/roster.css"}}}" rel="stylesheet">{{/if}}
     {{#if standings}}<link href="{{{asset "css/standings.css"}}}" rel="stylesheet">{{/if}}
     {{#if photos}}<link href="{{{asset "css/photos.css"}}}" rel="stylesheet">{{/if}}
-    <link rel="icon" type="image/png" href="/content/favicon-96x96.png?v=20260330" sizes="96x96" />
-    <link rel="icon" type="image/svg+xml" href="/content/favicon.svg?v=20260330" />
-    <link rel="shortcut icon" href="/content/favicon.ico?v=20260330" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/content/apple-touch-icon.png?v=20260330" />
+    <link rel="icon" type="image/png" href="{{{asset "favicon-96x96.png"}}}" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="{{{asset "favicon.svg"}}}" />
+    <link rel="shortcut icon" href="{{{asset "favicon.ico"}}}" />
+    <link rel="apple-touch-icon" sizes="180x180" href="{{{asset "apple-touch-icon.png"}}}" />
     <meta name="apple-mobile-web-app-title" content="Bar-Butia BS" />
-    <link rel="manifest" href="/content/site.webmanifest?v=20260330" />
+    {{!-- The icons named inside the manifest aren't versioned: rename them if they change --}}
+    <link rel="manifest" href="{{{asset "site.webmanifest"}}}" />
     <meta name="theme-color" content="#000000">
 </head>
 <body>
